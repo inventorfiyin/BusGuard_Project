@@ -70,16 +70,14 @@ export default function TopControlBar({
             </div>
           </div>
 
-          {viewMode === "ENGINEERING" && (
-            <button
-              type="button"
-              onClick={onOpenHowItWorks}
-              className="flex xl:hidden items-center gap-1 px-2 py-1 rounded bg-[#0E1116] text-slate-300 border border-[#262B35] text-[11px] font-mono shrink-0"
-            >
-              <HelpCircle className="w-3.5 h-3.5" />
-              <span>Arch</span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onOpenHowItWorks}
+            className="flex xl:hidden items-center gap-1 px-2 py-1 rounded bg-[#0E1116] text-slate-300 border border-[#262B35] text-[11px] font-mono shrink-0"
+          >
+            <HelpCircle className="w-3.5 h-3.5" />
+            <span>Guide</span>
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -107,6 +105,15 @@ export default function TopControlBar({
               Bench
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={onOpenHowItWorks}
+            className="hidden xl:flex items-center gap-1 px-2.5 py-1 rounded bg-[#0E1116] text-slate-300 border border-[#262B35] hover:border-slate-500 text-[11px] font-mono"
+          >
+            <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
+            <span>Guide</span>
+          </button>
 
           {viewMode === "ENGINEERING" && (
             <>
@@ -208,15 +215,6 @@ export default function TopControlBar({
                     <span>CSV</span>
                   </>
                 )}
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenHowItWorks}
-                className="hidden xl:flex items-center gap-1 px-2.5 py-1 rounded bg-[#0E1116] text-slate-300 border border-[#262B35] hover:border-slate-500 text-[11px] font-mono"
-              >
-                <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
-                <span>Architecture</span>
               </button>
             </>
           )}

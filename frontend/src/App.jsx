@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import mqtt from "mqtt";
 import TopControlBar from "./components/TopControlBar";
 import KpiCards from "./components/KpiCards";
 import OscilloscopeChart from "./components/OscilloscopeChart";
@@ -179,72 +178,88 @@ export default function App() {
       }
 
       setConnected(false);
+      let cancelled = false;
       const devId = mqttConfig.deviceId || "busguard-01";
-      const client = mqtt.connect(mqttConfig.wssUrl, {
-        username: mqttConfig.username || undefined,
-        password: mqttConfig.password || undefined,
-        reconnectPeriod: 3000,
-        connectTimeout: 8000,
-      });
-      mqttClientRef.current = client;
 
-      client.on("connect", () => {
-        setConnected(true);
-        setMqttError(null);
-        client.subscribe([
-          `busguard/${devId}/telemetry`,
-          `busguard/${devId}/alerts`,
-          `busguard/${devId}/status`,
-        ]);
-      });
+      import("mqtt")
+        .then((mod) => {
+          if (cancelled) return;
+          const mqttLib = mod.default || mod;
+          const client = mqttLib.connect(mqttConfig.wssUrl, {
+            username: mqttConfig.username || undefined,
+            password: mqttConfig.password || undefined,
+            reconnectPeriod: 3000,
+            connectTimeout: 8000,
+          });
+          mqttClientRef.current = client;
 
-      client.on("error", (err) => {
-        setConnected(false);
-        setMqttError(err?.message || "MQTT connection failed");
-      });
-
-      client.on("close", () => {
-        setConnected(false);
-      });
-
-      client.on("message", (topic, payloadBuf) => {
-        const text = payloadBuf.toString();
-        if (topic.endsWith("/status")) {
-          if (text.trim().toLowerCase() === "offline") {
-            const off = alertEngineRef.current.markOffline("Gateway LWT reported device offline.");
-            if (off) pushNewAlerts([off]);
-          }
-          return;
-        }
-        try {
-          const parsed = JSON.parse(text);
-          if (topic.endsWith("/alerts")) {
-            pushNewAlerts([
-              {
-                id: `${Date.now()}-MQTT`,
-                timestamp_ms: parsed.timestamp_ms || Date.now(),
-                code: parsed.code || "REMOTE_ALERT",
-                severity: parsed.severity || "WARNING",
-                message: parsed.message || text,
-                acknowledged: false,
-              },
+          client.on("connect", () => {
+            setConnected(true);
+            setMqttError(null);
+            client.subscribe([
+              `busguard/${devId}/telemetry`,
+              `busguard/${devId}/alerts`,
+              `busguard/${devId}/status`,
             ]);
-          } else {
-            ingestFrame({
-              ...parsed,
-              mode: "CLOUD_MQTT",
-              hardware_connected: true,
-              hardware_transport: `CLOUD_MQTT (${devId})`,
-            });
+          });
+
+          client.on("error", (err) => {
+            setConnected(false);
+            setMqttError(err?.message || "MQTT connection failed");
+          });
+
+          client.on("close", () => {
+            setConnected(false);
+          });
+
+          client.on("message", (topic, payloadBuf) => {
+            const text = payloadBuf.toString();
+            if (topic.endsWith("/status")) {
+              if (text.trim().toLowerCase() === "offline") {
+                const off = alertEngineRef.current.markOffline("Gateway LWT reported device offline.");
+                if (off) pushNewAlerts([off]);
+              }
+              return;
+            }
+            try {
+              const parsed = JSON.parse(text);
+              if (topic.endsWith("/alerts")) {
+                pushNewAlerts([
+                  {
+                    id: `${Date.now()}-MQTT`,
+                    timestamp_ms: parsed.timestamp_ms || Date.now(),
+                    code: parsed.code || "REMOTE_ALERT",
+                    severity: parsed.severity || "WARNING",
+                    message: parsed.message || text,
+                    acknowledged: false,
+                  },
+                ]);
+              } else {
+                ingestFrame({
+                  ...parsed,
+                  mode: "CLOUD_MQTT",
+                  hardware_connected: true,
+                  hardware_transport: `CLOUD_MQTT (${devId})`,
+                });
+              }
+            } catch {
+              // Ignore malformed JSON
+            }
+          });
+        })
+        .catch((err) => {
+          if (!cancelled) {
+            setConnected(false);
+            setMqttError(err?.message || "Failed to load MQTT client");
           }
-        } catch {
-          // Ignore malformed JSON
-        }
-      });
+        });
 
       return () => {
-        client.end(true);
-        mqttClientRef.current = null;
+        cancelled = true;
+        if (mqttClientRef.current) {
+          mqttClientRef.current.end(true);
+          mqttClientRef.current = null;
+        }
       };
     }
 
