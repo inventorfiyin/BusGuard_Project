@@ -3,7 +3,12 @@ import { Activity, Download } from "lucide-react";
 
 const WINDOW_MS = 10_000;
 
-export default function OscilloscopeChart({ samplesRef, thresholds, nominalVoltage }) {
+export default function OscilloscopeChart({
+  samplesRef,
+  thresholds,
+  nominalVoltage,
+  showExport = true,
+}) {
   const canvasRef = useRef(null);
   const thresholdsRef = useRef(thresholds);
   const nominalRef = useRef(nominalVoltage);
@@ -222,14 +227,16 @@ export default function OscilloscopeChart({ samplesRef, thresholds, nominalVolta
             <span className="w-3 h-0.5 bg-amber-400 inline-block"></span>
             ILOAD (A)
           </span>
-          <button
-            type="button"
-            onClick={handleExportSnapshot}
-            className="flex items-center gap-1 px-2 py-0.5 rounded bg-[#0E1116] border border-[#262B35] text-slate-300 hover:border-slate-500 text-[11px]"
-          >
-            <Download className="w-3 h-3" />
-            <span>Snapshot CSV</span>
-          </button>
+          {showExport && (
+            <button
+              type="button"
+              onClick={handleExportSnapshot}
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-[#0E1116] border border-[#262B35] text-slate-300 hover:border-slate-500 text-[11px]"
+            >
+              <Download className="w-3 h-3" />
+              <span>Snapshot CSV</span>
+            </button>
+          )}
         </div>
       </div>
 

@@ -3,7 +3,7 @@ import { CheckCircle2, ShieldAlert } from "lucide-react";
 import KpiCards from "./KpiCards";
 import OscilloscopeChart from "./OscilloscopeChart";
 
-export default function SimpleDashboard({ telemetry, samplesRef, alertsSlot }) {
+export default function SimpleDashboard({ telemetry, samplesRef }) {
   const {
     gate_enabled = true,
     fault_state = "NORMAL",
@@ -53,14 +53,13 @@ export default function SimpleDashboard({ telemetry, samplesRef, alertsSlot }) {
         </div>
       </div>
 
-      {alertsSlot}
-
       <KpiCards telemetry={telemetry} />
 
       <OscilloscopeChart
         samplesRef={samplesRef}
         thresholds={thresholds}
         nominalVoltage={nominal_voltage_v}
+        showExport={false}
       />
     </div>
   );

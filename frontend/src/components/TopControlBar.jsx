@@ -70,14 +70,16 @@ export default function TopControlBar({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenHowItWorks}
-            className="flex xl:hidden items-center gap-1 px-2 py-1 rounded bg-[#0E1116] text-slate-300 border border-[#262B35] text-[11px] font-mono shrink-0"
-          >
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Arch</span>
-          </button>
+          {viewMode === "ENGINEERING" && (
+            <button
+              type="button"
+              onClick={onOpenHowItWorks}
+              className="flex xl:hidden items-center gap-1 px-2 py-1 rounded bg-[#0E1116] text-slate-300 border border-[#262B35] text-[11px] font-mono shrink-0"
+            >
+              <HelpCircle className="w-3.5 h-3.5" />
+              <span>Arch</span>
+            </button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -106,69 +108,69 @@ export default function TopControlBar({
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center bg-[#0E1116] p-0.5 rounded border border-[#262B35]">
-            {[
-              { id: "DEMO", label: "DEMO", icon: Radio },
-              { id: "CLOUD_MQTT", label: "CLOUD_MQTT", icon: Cloud },
-              { id: "LOCAL_RTT", label: "LOCAL_RTT", icon: Cpu },
-              { id: "LOCAL_CAN", label: "LOCAL_CAN", icon: Wifi },
-            ].map((t) => {
-              const Icon = t.icon;
-              const active = transportMode === t.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => onSelectTransport(t.id)}
-                  className={`flex items-center gap-1 px-2 py-1 rounded text-[10px] sm:text-[11px] font-mono font-semibold ${
-                    active
-                      ? "bg-[#262B35] text-slate-100"
-                      : "text-slate-400 hover:text-slate-200"
-                  }`}
-                >
-                  <Icon className="w-3 h-3" />
-                  <span>{t.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenMqttModal}
-            title="MQTT Broker Settings"
-            className="flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-mono bg-[#0E1116] text-slate-200 border border-[#262B35] hover:border-slate-500"
-          >
-            <Settings className="w-3.5 h-3.5 text-slate-400" />
-            <span className="hidden sm:inline">MQTT</span>
-          </button>
-
-          {transportMode === "CLOUD_MQTT" && (
-            <button
-              type="button"
-              onClick={onToggleControlsLock}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-mono border ${
-                controlsLocked
-                  ? "bg-amber-500/10 text-amber-300 border-amber-500/30"
-                  : "bg-red-500/10 text-red-300 border-red-500/40"
-              }`}
-            >
-              {controlsLocked ? (
-                <>
-                  <Lock className="w-3.5 h-3.5" />
-                  <span>Read-Only</span>
-                </>
-              ) : (
-                <>
-                  <Unlock className="w-3.5 h-3.5" />
-                  <span>Write Enabled</span>
-                </>
-              )}
-            </button>
-          )}
-
           {viewMode === "ENGINEERING" && (
             <>
+              <div className="flex flex-wrap items-center bg-[#0E1116] p-0.5 rounded border border-[#262B35]">
+                {[
+                  { id: "DEMO", label: "DEMO", icon: Radio },
+                  { id: "CLOUD_MQTT", label: "CLOUD_MQTT", icon: Cloud },
+                  { id: "LOCAL_RTT", label: "LOCAL_RTT", icon: Cpu },
+                  { id: "LOCAL_CAN", label: "LOCAL_CAN", icon: Wifi },
+                ].map((t) => {
+                  const Icon = t.icon;
+                  const active = transportMode === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => onSelectTransport(t.id)}
+                      className={`flex items-center gap-1 px-2 py-1 rounded text-[10px] sm:text-[11px] font-mono font-semibold ${
+                        active
+                          ? "bg-[#262B35] text-slate-100"
+                          : "text-slate-400 hover:text-slate-200"
+                      }`}
+                    >
+                      <Icon className="w-3 h-3" />
+                      <span>{t.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={onOpenMqttModal}
+                title="MQTT Broker Settings"
+                className="flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-mono bg-[#0E1116] text-slate-200 border border-[#262B35] hover:border-slate-500"
+              >
+                <Settings className="w-3.5 h-3.5 text-slate-400" />
+                <span className="hidden sm:inline">MQTT</span>
+              </button>
+
+              {transportMode === "CLOUD_MQTT" && (
+                <button
+                  type="button"
+                  onClick={onToggleControlsLock}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded text-[11px] font-mono border ${
+                    controlsLocked
+                      ? "bg-amber-500/10 text-amber-300 border-amber-500/30"
+                      : "bg-red-500/10 text-red-300 border-red-500/40"
+                  }`}
+                >
+                  {controlsLocked ? (
+                    <>
+                      <Lock className="w-3.5 h-3.5" />
+                      <span>Read-Only</span>
+                    </>
+                  ) : (
+                    <>
+                      <Unlock className="w-3.5 h-3.5" />
+                      <span>Write Enabled</span>
+                    </>
+                  )}
+                </button>
+              )}
+
               <div className="flex items-center bg-[#0E1116] p-0.5 rounded border border-[#262B35]">
                 {[12, 24, 48].map((v) => (
                   <button
@@ -207,17 +209,17 @@ export default function TopControlBar({
                   </>
                 )}
               </button>
+
+              <button
+                type="button"
+                onClick={onOpenHowItWorks}
+                className="hidden xl:flex items-center gap-1 px-2.5 py-1 rounded bg-[#0E1116] text-slate-300 border border-[#262B35] hover:border-slate-500 text-[11px] font-mono"
+              >
+                <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
+                <span>Architecture</span>
+              </button>
             </>
           )}
-
-          <button
-            type="button"
-            onClick={onOpenHowItWorks}
-            className="hidden xl:flex items-center gap-1 px-2.5 py-1 rounded bg-[#0E1116] text-slate-300 border border-[#262B35] hover:border-slate-500 text-[11px] font-mono"
-          >
-            <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
-            <span>Architecture</span>
-          </button>
         </div>
       </div>
 
