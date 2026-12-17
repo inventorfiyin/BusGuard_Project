@@ -1,0 +1,12 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+websockets>=12.0
+pydantic>=2.0.0
+pyserial>=3.5
+python-can>=4.4.0
+
+# Optional hardware & cloud bridge extras (install as needed):
+# pyocd>=0.36.0          # ST-LINK SWD RTT bridge (pyocd run --rtt)
+# paho-mqtt>=2.1.0       # Cloud MQTT/TLS publisher bridge
+# python-can[pcan]       # PEAK PCAN-USB FD on Windows
+# python-can-candle      # CandleLight / gs_usb CAN-FD on Windows

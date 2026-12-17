@@ -1,0 +1,14 @@
+#ifndef SEGGER_RTT_CONF_H
+#define SEGGER_RTT_CONF_H
+
+#define SEGGER_RTT_MAX_NUM_UP_BUFFERS     (2)
+#define SEGGER_RTT_MAX_NUM_DOWN_BUFFERS   (2)
+#define BUFFER_SIZE_UP                    (1024)
+#define BUFFER_SIZE_DOWN                  (256)
+
+#define SEGGER_RTT_MODE_NO_BLOCK_SKIP     (0)
+#define SEGGER_RTT_MODE_NO_BLOCK_TRIM     (1)
+#define SEGGER_RTT_MODE_BLOCK_IF_FIFO_FULL (2)
+#define SEGGER_RTT_MODE_DEFAULT           SEGGER_RTT_MODE_NO_BLOCK_SKIP
+
+#endif /* SEGGER_RTT_CONF_H */
